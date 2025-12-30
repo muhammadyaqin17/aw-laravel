@@ -1,28 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Actions\Auth;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Lorisleiva\Actions\Concerns\AsAction;
 
-class ConfirmablePasswordController extends Controller
+class ConfirmPasswordAction
 {
-    /**
-     * Show the confirm password view.
-     */
-    public function show(): View
-    {
-        return view('auth.confirm-password');
-    }
+    use AsAction;
 
-    /**
-     * Confirm the user's password.
-     */
-    public function store(Request $request): RedirectResponse
+    public function asController(Request $request)
     {
         if (! Auth::guard('web')->validate([
             'email' => $request->user()->email,
